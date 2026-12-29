@@ -6,12 +6,12 @@ import { SOURCES, writeRegistry } from "./poller.ts";
 
 /** Seed (or re-seed) registry/*.json from the checked-in fixtures. */
 const FIXTURE_FILES: Record<Provider, string> = {
-  openai: "openai-deprecations.md",
-  anthropic: "anthropic-deprecations.md",
-  google: "google-deprecations.html",
+  openai: "openai-deprecations-2026-12.md",
+  anthropic: "anthropic-deprecations-2026-12.md",
+  google: "google-deprecations.md",
 };
 
-const verifiedAt = process.argv[2] ?? "2026-08-16";
+const verifiedAt = process.argv[2] ?? "2026-12-29";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const registryDir = join(root, "registry");
 mkdirSync(registryDir, { recursive: true });

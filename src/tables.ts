@@ -93,3 +93,10 @@ export function unbacktick(s: string): string {
 export function codeSpans(s: string): string[] {
   return [...s.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
 }
+
+/** Drop anchors and turn "[text](url)" into its text, for prose that lands in notes. */
+export function plainText(s: string): string {
+  return unbacktick(s.replace(/<a [^>]*><\/a>/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1"))
+    .replace(/\s+/g, " ")
+    .trim();
+}

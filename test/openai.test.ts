@@ -184,3 +184,52 @@ describe("parseOpenAI", () => {
     expect(msgs.some((m) => m.includes("see the note below"))).toBe(true);
   });
 });
+
+describe("parseOpenAI, flat tables (page layout since Nov 2026)", () => {
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  const flat = parseOpenAI(
+    readFileSync(new URL("./fixtures/openai-deprecations-2026-12.md", import.meta.url), "utf8"),
+    { verifiedAt: "2026-12-29" },
+  );
+  const dropped = warn.mock.calls.map((c) => String(c[0]));
+  warn.mockRestore();
+  const get = (id: string) => flat.find((r) => r.id === id);
+
+  it("reads the date, notice date and every id through anchors and bold", () => {
+    expect(get("openai:model:gpt-4o")).toMatchObject({
+      api_ids: ["gpt-4o", "gpt-4o-2024-08-06", "gpt-4o-2024-11-20"],
+      status: "deprecated",
+      announced: "2026-10-14",
+      dies: "2027-01-14",
+      replacement_id: "gpt-6-luna",
+    });
+    expect(get("openai:endpoint:v1-audio-translations")!.replacement_id).toBe(
+      "/v1/realtime/translations",
+    );
+  });
+
+  it("recognizes products named in prose", () => {
+    expect(get("openai:feature:evals")!.dies).toBe("2026-11-30");
+    expect(get("openai:feature:agent-builder")!.dies).toBe("2026-11-30");
+    expect(get("openai:feature:fine-tuning")!.dies).toBe("2026-12-15");
+    expect(get("openai:endpoint:assistants-api")!.dies).toBe("2026-08-26");
+  });
+
+  it("doesn't take ids out of prose about something narrower", () => {
+    expect(flat.some((r) => r.api_ids.includes("priority"))).toBe(false);
+    expect(get("openai:model:ada")!.replacement_id).toBe("babbage-002");
+    expect(dropped.some((m) => m.includes("EU data residency"))).toBe(true);
+    expect(dropped.some((m) => m.includes("Fine-tuning on `ada`"))).toBe(true);
+  });
+
+  it("prefers a definite shutdown over an earlier earliest estimate", () => {
+    expect(get("openai:model:gpt-4-0314")).toMatchObject({
+      dies: "2026-03-26",
+      dies_is_earliest_possible: false,
+    });
+  });
+
+  it("matches the full-parse snapshot", () => {
+    expect(flat).toMatchSnapshot();
+  });
+});

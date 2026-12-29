@@ -13,14 +13,14 @@
       "OpenAI-Beta: assistants"
     ],
     "status": "retired",
-    "announced": "2025-08-20",
+    "announced": "2025-08-26",
     "dies": "2026-08-26",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
     "replacement_notes": "Responses API + Conversations API",
     "migration_url": "https://developers.openai.com/api/docs/assistants/migration",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-07",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -39,6 +39,24 @@
     "migration_url": "https://help.openai.com/en/articles/6233728-answers-transition-guide",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
     "verified_at": "2026-08-16",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:endpoint:v1-audio-translations",
+    "provider": "openai",
+    "surface": "endpoint",
+    "api_ids": [
+      "/v1/audio/translations"
+    ],
+    "status": "deprecated",
+    "announced": "2026-08-26",
+    "dies": "2027-02-26",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "/v1/realtime/translations",
+    "replacement_notes": null,
+    "migration_url": "https://developers.openai.com/api/docs/guides/realtime-translation",
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -120,15 +138,15 @@
     "api_ids": [
       "/v1/prompts"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-03",
     "dies": "2026-11-30",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "Move prompts into code",
     "migration_url": "https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -161,10 +179,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -174,15 +192,15 @@
     "api_ids": [
       "agent-builder"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-03",
     "dies": "2026-11-30",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "Agents SDK or ChatGPT Workspace Agents",
     "migration_url": "https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -192,15 +210,15 @@
     "api_ids": [
       "/v1/evals"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-03",
     "dies": "2026-11-30",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "Promptfoo. Fine-tuning",
     "migration_url": "https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -210,15 +228,15 @@
     "api_ids": [
       "/v1/fine_tuning/jobs"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-05-07",
-    "dies": "2027-01-06",
+    "dies": "2026-12-15",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "Use existing models and manage checkpoint access",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -287,10 +305,10 @@
     "dies": "2026-05-12",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "Realtime API",
+    "replacement_notes": "Realtime API migration guide",
     "migration_url": "https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration",
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -372,15 +390,15 @@
     "api_ids": [
       "chatgpt-image-latest"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-02",
     "dies": "2026-12-01",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-image-2.5-sunburst or gpt-image-2.5-flare",
+    "replacement_notes": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-29",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -612,10 +630,10 @@
     "dies": "2026-05-12",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-image-2, gpt-image-1, or gpt-image-1-mini",
+    "replacement_notes": "Image generation guide",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -630,10 +648,10 @@
     "dies": "2026-05-12",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-image-2, gpt-image-1, or gpt-image-1-mini",
+    "replacement_notes": "Image generation guide",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -769,7 +787,7 @@
     "api_ids": [
       "ft-o4-mini-2025-04-16"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -777,7 +795,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -789,7 +807,7 @@
       "gpt-3.5-turbo",
       "gpt-3.5-turbo-completions"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -797,7 +815,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -904,10 +922,10 @@
     "dies": "2026-03-26",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-5 or gpt-4.1*",
+    "replacement_notes": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -922,10 +940,10 @@
     "dies": "2026-03-26",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-5 or gpt-4.1*",
+    "replacement_notes": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't require reasoning",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -938,7 +956,7 @@
       "gpt-4-0613-completions",
       "gpt-4-completions"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -946,7 +964,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -957,14 +975,14 @@
       "gpt-4-1106-preview"
     ],
     "status": "retired",
-    "announced": "2025-09-26",
-    "dies": "2026-03-26",
+    "announced": "2026-04-22",
+    "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
-    "replacement_id": null,
-    "replacement_notes": "gpt-5 or gpt-4.1*",
+    "replacement_id": "gpt-5.6-sol",
+    "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1011,14 +1029,14 @@
       "gpt-4-32k-0314"
     ],
     "status": "retired",
-    "announced": "2024-06-06",
+    "announced": "2023-06-13",
     "dies": "2025-06-06",
     "dies_is_earliest_possible": false,
     "replacement_id": "gpt-4o",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1048,7 +1066,7 @@
       "gpt-4-turbo-2024-04-09",
       "gpt-4-turbo-completions"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1056,7 +1074,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1078,6 +1096,44 @@
     "platform": "first-party"
   },
   {
+    "id": "openai:model:gpt-4.1",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-4.1",
+      "gpt-4.1-2025-04-14"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-14",
+    "dies": "2027-01-14",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6-luna",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-4.1-mini",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-4.1-mini",
+      "gpt-4.1-mini-2025-04-14"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-14",
+    "dies": "2027-01-14",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6-luna",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
     "id": "openai:model:gpt-4.1-nano",
     "provider": "openai",
     "surface": "model",
@@ -1085,7 +1141,7 @@
       "gpt-4.1-nano",
       "gpt-4.1-nano-2025-04-14"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1093,7 +1149,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1115,13 +1171,33 @@
     "platform": "first-party"
   },
   {
+    "id": "openai:model:gpt-4o",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-4o",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-11-20"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-14",
+    "dies": "2027-01-14",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6-luna",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
     "id": "openai:model:gpt-4o-2024-05-13",
     "provider": "openai",
     "surface": "model",
     "api_ids": [
       "gpt-4o-2024-05-13"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1129,7 +1205,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1184,6 +1260,25 @@
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
     "verified_at": "2026-08-16",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-4o-mini",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-4o-mini",
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-14",
+    "dies": "2027-01-14",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6-luna",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1281,7 +1376,8 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-4o-mini-transcribe"
+      "gpt-4o-mini-transcribe",
+      "gpt-4o-mini-transcribe-2025-12-15"
     ],
     "status": "deprecated",
     "announced": "2026-08-26",
@@ -1291,7 +1387,7 @@
     "replacement_notes": "gpt-live-transcribe or gpt-transcribe",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-07",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1310,6 +1406,26 @@
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
     "verified_at": "2026-08-16",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-4o-mini-tts",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-4o-mini-tts",
+      "gpt-4o-mini-tts-2025-03-20",
+      "gpt-4o-mini-tts-2025-12-15"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-01-06",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-realtime-2.1-mini",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1461,17 +1577,18 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-5-2025-08-07"
+      "gpt-5-2025-08-07",
+      "gpt-5"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-sol",
+    "replacement_id": "gpt-6.2-sol",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1515,17 +1632,18 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-5-mini-2025-08-07"
+      "gpt-5-mini-2025-08-07",
+      "gpt-5-mini"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-terra",
+    "replacement_id": "gpt-6.1-terra",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1533,17 +1651,18 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-5-nano-2025-08-07"
+      "gpt-5-nano-2025-08-07",
+      "gpt-5-nano"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-luna",
+    "replacement_id": "gpt-6-luna",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1551,17 +1670,37 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-5-pro-2025-10-06"
+      "gpt-5-pro-2025-10-06",
+      "gpt-5-pro"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-sol",
-    "replacement_notes": "reasoning.mode: pro",
+    "replacement_id": "gpt-6.2-sol",
+    "replacement_notes": "reasoning.mode: pro in the Responses API",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-5.1",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-5.1",
+      "gpt-5.1-2025-11-13"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-04-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6.2-sol",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1691,21 +1830,76 @@
     "platform": "first-party"
   },
   {
+    "id": "openai:model:gpt-5.3-codex",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-5.3-codex"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-04-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6.2-sol",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
     "id": "openai:model:gpt-5.4-cyber",
     "provider": "openai",
     "surface": "model",
     "api_ids": [
       "gpt-5.4-cyber"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-09-11",
     "dies": "2026-10-01",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-cyber",
+    "replacement_id": null,
+    "replacement_notes": "The most capable cyber model available to you.",
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-5.4-nano",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-5.4-nano",
+      "gpt-5.4-nano-2026-03-17"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-04-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-6-luna",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-12",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-5.5-cyber-preview",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-5.5-cyber-preview"
+    ],
+    "status": "deprecated",
+    "announced": "2026-11-05",
+    "dies": "2027-02-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": null,
+    "replacement_notes": "The most capable cyber model available to you.",
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1713,7 +1907,8 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-audio"
+      "gpt-audio",
+      "gpt-audio-2025-08-28"
     ],
     "status": "deprecated",
     "announced": "2026-07-20",
@@ -1723,7 +1918,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1731,7 +1926,8 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-audio-mini"
+      "gpt-audio-mini",
+      "gpt-audio-mini-2025-12-15"
     ],
     "status": "deprecated",
     "announced": "2026-07-20",
@@ -1741,7 +1937,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1769,7 +1965,7 @@
     "api_ids": [
       "gpt-image-1"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1777,7 +1973,7 @@
     "replacement_notes": "gpt-image-2.5-sunburst or gpt-image-2.5-flare",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-29",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1787,15 +1983,15 @@
     "api_ids": [
       "gpt-image-1-mini"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-02",
     "dies": "2026-12-01",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-image-2.5-sunburst or gpt-image-2.5-flare",
+    "replacement_notes": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-29",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1803,17 +1999,55 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-image-1.5"
+      "gpt-image-1.5",
+      "gpt-image-1.5-2025-12-16"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-02",
     "dies": "2026-12-01",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": "gpt-image-2.5-sunburst or gpt-image-2.5-flare",
+    "replacement_notes": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-29",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-image-2",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-image-2",
+      "gpt-image-2-2026-04-21"
+    ],
+    "status": "deprecated",
+    "announced": "2026-11-10",
+    "dies": "2027-02-10",
+    "dies_is_earliest_possible": false,
+    "replacement_id": null,
+    "replacement_notes": "gpt-image-2.6-sunburst or gpt-image-2.6-flare",
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-live-1",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-live-1"
+    ],
+    "status": "deprecated",
+    "announced": "2026-12-01",
+    "dies": "2027-06-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-live-1.1",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1821,7 +2055,8 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-realtime"
+      "gpt-realtime",
+      "gpt-realtime-2025-08-28"
     ],
     "status": "deprecated",
     "announced": "2026-07-20",
@@ -1831,7 +2066,25 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:gpt-realtime-2",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "gpt-realtime-2"
+    ],
+    "status": "deprecated",
+    "announced": "2026-12-01",
+    "dies": "2027-06-01",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-realtime-2.1",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1839,7 +2092,8 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "gpt-realtime-mini"
+      "gpt-realtime-mini",
+      "gpt-realtime-mini-2025-12-15"
     ],
     "status": "deprecated",
     "announced": "2026-07-20",
@@ -1849,7 +2103,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1878,7 +2132,7 @@
       "o1-2024-12-17",
       "o1"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1886,7 +2140,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1933,7 +2187,7 @@
       "o1-pro-2025-03-19",
       "o1-pro"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1941,7 +2195,7 @@
     "replacement_notes": "reasoning.mode: pro",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1949,17 +2203,18 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "o3-2025-04-16"
+      "o3-2025-04-16",
+      "o3"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-sol",
+    "replacement_id": "gpt-6.2-sol",
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -1989,7 +2244,7 @@
       "o3-mini-2025-01-31",
       "o3-mini"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -1997,7 +2252,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2005,17 +2260,18 @@
     "provider": "openai",
     "surface": "model",
     "api_ids": [
-      "o3-pro-2025-06-10"
+      "o3-pro-2025-06-10",
+      "o3-pro"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-06-11",
     "dies": "2026-12-11",
     "dies_is_earliest_possible": false,
-    "replacement_id": "gpt-5.6-sol",
-    "replacement_notes": "reasoning.mode: pro",
+    "replacement_id": "gpt-6.2-sol",
+    "replacement_notes": "reasoning.mode: pro in the Responses API",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2026,7 +2282,7 @@
       "o4-mini-2025-04-16",
       "o4-mini"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -2034,7 +2290,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2068,10 +2324,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2086,10 +2342,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2104,10 +2360,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2122,10 +2378,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2140,10 +2396,10 @@
     "dies": "2026-09-24",
     "dies_is_earliest_possible": false,
     "replacement_id": null,
-    "replacement_notes": null,
+    "replacement_notes": "No one-to-one replacement",
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-09-25",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -2540,6 +2796,42 @@
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
     "verified_at": "2026-08-16",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:tts-1",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "tts-1"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-01-06",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-realtime-2.1-mini",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
+    "platform": "first-party"
+  },
+  {
+    "id": "openai:model:tts-1-hd",
+    "provider": "openai",
+    "surface": "model",
+    "api_ids": [
+      "tts-1-hd"
+    ],
+    "status": "deprecated",
+    "announced": "2026-10-01",
+    "dies": "2027-01-06",
+    "dies_is_earliest_possible": false,
+    "replacement_id": "gpt-realtime-2.1-mini",
+    "replacement_notes": null,
+    "migration_url": null,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
