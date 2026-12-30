@@ -297,8 +297,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
           : "no change",
       );
       // Anomalies don't exit non-zero here: that would block liveness, tripwire,
-      // and the PR for the providers that DID parse. Only a real crash (the
-      // catch below) aborts the pipeline.
+      // and the PR for the providers that DID parse. The workflow's last
+      // step reads the ANOMALY lines and fails the run once that work is done.
     })
     .catch((e) => {
       console.error(e);

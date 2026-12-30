@@ -17,7 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Poll provider pages
-        run: npm run poll
+        shell: bash # pipefail, so a crash still fails here
+        run: npm run poll 2>&1 | tee poll.log
       - name: Liveness check (models-list diff)
         # skipped when provider keys are not configured
         if: env.OPENAI_API_KEY != '' || env.ANTHROPIC_API_KEY != '' || env.GEMINI_API_KEY != ''
@@ -37,14 +38,25 @@ jobs:
             echo "no change"
             exit 0
           fi
-          branch="poller/$(date -u +%Y-%m-%d)"
+          # One standing branch and PR. Each run starts from master, so it always
+          # holds everything unmerged and replaces what yesterday's run pushed.
+          branch="poller/registry"
           git config user.name "aidep-poller"
           git config user.email "poller@users.noreply.github.com"
           git checkout -b "$branch"
           git add registry/ state/
           git commit -m "registry: $(date -u +%Y-%m-%d) provider page changes"
-          git push -u origin "$branch"
-          gh pr create --fill --body-file .poller-pr-body.md || gh pr create --fill
+          git push --force -u origin "$branch"
+          # The poller writes no body when only the liveness check changed a row.
+          [ -f .poller-pr-body.md ] || echo "Rows retired by the liveness check. The provider pages didn't change." > .poller-pr-body.md
+          # --head matches forks by branch name too, so skip their PRs.
+          pr="$(gh pr list --head "$branch" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty')"
+          if [ -z "$pr" ]; then
+            gh pr create --fill --body-file .poller-pr-body.md
+          else
+            title="$(git log -1 --format=%s)"
+            gh pr edit "$pr" --title "$title" --body-file .poller-pr-body.md
+          fi
           # A row that appeared or a status that flipped is the vendor page as it
           # stands and goes live on its own. A row gone from a page or a date that
           # moved is worth a human's eyes first, so that PR stays open.
@@ -53,4 +65,12 @@ jobs:
               gh pr merge "$branch" --squash --delete-branch && break
               sleep 15
             done
+          fi
+      - name: Fail if a provider page could not be read
+        # Last, so the providers that did parse still get their PR. Without it a
+        # page that changes shape goes unread behind a green run.
+        run: |
+          if grep '^ANOMALY' poll.log; then
+            echo "::error::A provider page fetched but didn't parse, see above. Its rows are unchanged."
+            exit 1
           fi
