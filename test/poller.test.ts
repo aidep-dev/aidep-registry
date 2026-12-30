@@ -182,6 +182,30 @@ describe("runPoller", () => {
     expect(again.diff.gone).toEqual([]);
     expect(again.changed).toBe(false);
     expect(readRows(t.registryDir, "openai").some((r) => r.id === id)).toBe(true);
+
+    // back on the page, then gone again: that's news again
+    expect((await seedRun(t)).changed).toBe(true);
+    expect((await poll()).diff.gone).toEqual([id]);
+  });
+
+  it("retires a gone row once its own date passes", async () => {
+    const t = tmp();
+    await seedRun(t);
+    const line = FIXTURE.openai.split("\n").find((l) => l.includes("| `gpt-5-mini-2025-08-07`"))!;
+    const poll = (verifiedAt: string) =>
+      runPoller({
+        fetchImpl: fakeFetch(bodies({ openai: FIXTURE.openai.replace(line + "\n", "") })),
+        registryDir: t.registryDir,
+        stateDir: t.stateDir,
+        verifiedAt,
+      });
+    const status = () =>
+      readRows(t.registryDir, "openai").find((r) => r.id === "openai:model:gpt-5-mini-2025-08-07")!
+        .status;
+    await poll(V);
+    expect(status()).toBe("deprecated");
+    await poll("2026-12-12"); // it dies 2026-12-11
+    expect(status()).toBe("retired");
   });
 
   it("dryRun writes nothing", async () => {

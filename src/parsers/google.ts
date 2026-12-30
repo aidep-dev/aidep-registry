@@ -17,7 +17,7 @@ export const parseGoogle: Parser = (raw, opts) => {
   const rows: RegistryRow[] = [];
   let heading = "";
 
-  for (const block of raw.matchAll(/^#{2,3} (.+)$|<table>[\s\S]*?<\/table>/gm)) {
+  for (const block of raw.matchAll(/^#{2,3} (.+)$|<table[^>]*>[\s\S]*?<\/table>/gm)) {
     if (block[1] !== undefined) {
       heading = block[1];
       continue;

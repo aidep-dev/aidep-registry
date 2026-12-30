@@ -155,7 +155,13 @@ function mergeRows(
       diff.gone.push(r.id);
       flagged.add(r.id);
     }
-    out.push(r);
+    // The page can't update this row any more, so its own date has to.
+    if (r.status !== "retired" && !r.dies_is_earliest_possible && r.dies && r.dies < verifiedAt) {
+      diff.changed.push({ id: r.id, field: "status", old: r.status, new: "retired" });
+      out.push({ ...r, status: "retired", verified_at: verifiedAt });
+    } else {
+      out.push(r);
+    }
   }
   return sortRows(out);
 }
@@ -214,6 +220,8 @@ export async function runPoller(opts: {
     existsSync(gonePath) ? JSON.parse(readFileSync(gonePath, "utf8")) : [],
   );
 
+  const flaggedBefore = flagged.size;
+
   const diff: Diff = { added: [], changed: [], gone: [] };
   const merged = new Map<Provider, RegistryRow[]>();
   const anomalies: string[] = [];
@@ -252,7 +260,11 @@ export async function runPoller(opts: {
     merged.set(src.provider, mergeRows(existing, parsed, opts.verifiedAt, diff, flagged));
   }
 
-  const changed = diff.added.length + diff.changed.length + diff.gone.length > 0;
+  // A flagged row back on its page unchanged leaves no diff, but its flag has to
+  // go, or the next time it disappears nobody hears about it.
+  const changed =
+    diff.added.length + diff.changed.length + diff.gone.length > 0 ||
+    flagged.size !== flaggedBefore;
   const prBody = renderPrBody(diff);
 
   if (changed) {
@@ -285,8 +297,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
           : "no change",
       );
       // Anomalies don't exit non-zero here: that would block liveness, tripwire,
-      // and the PR for the providers that DID parse. Only a
-      // real crash (the catch below) aborts the pipeline.
+      // and the PR for the providers that DID parse. Only a real crash (the
+      // catch below) aborts the pipeline.
     })
     .catch((e) => {
       console.error(e);

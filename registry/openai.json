@@ -697,7 +697,7 @@
     "api_ids": [
       "ft-babbage-002"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -705,7 +705,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -715,7 +715,7 @@
     "api_ids": [
       "ft-davinci-002"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -723,7 +723,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -733,7 +733,7 @@
     "api_ids": [
       "ft-gpt-3.5-turbo"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -741,7 +741,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -751,7 +751,7 @@
     "api_ids": [
       "ft-gpt-4"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -759,7 +759,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {
@@ -769,7 +769,7 @@
     "api_ids": [
       "ft-gpt-4.1-nano-2025-04-14"
     ],
-    "status": "deprecated",
+    "status": "retired",
     "announced": "2026-04-22",
     "dies": "2026-10-23",
     "dies_is_earliest_possible": false,
@@ -777,7 +777,7 @@
     "replacement_notes": null,
     "migration_url": null,
     "source_url": "https://developers.openai.com/api/docs/deprecations",
-    "verified_at": "2026-08-16",
+    "verified_at": "2026-12-29",
     "platform": "first-party"
   },
   {

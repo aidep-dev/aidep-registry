@@ -7,7 +7,7 @@
 
 ## registry/*.json is generated
 
-- `registry/{openai,anthropic,google}.json` is output, not source. `src/seed.ts` regenerates it from the fixtures in `test/fixtures/`. Never hand-edit a row.
+- `registry/{openai,anthropic,google}.json` is output, not source. `src/seed.ts` merges the newest fixtures in `test/fixtures/` into it, the same way a poll does. Never hand-edit a row.
 - To change a row, change the parser or the fixture, then `node src/seed.ts` and commit both.
 - The app repo mirrors the row schema in its `src/registry.ts`. A field change here has to land there too.
 
