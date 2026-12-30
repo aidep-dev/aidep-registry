@@ -22,6 +22,7 @@
 - The poller never auto-merges. It opens a review PR; a human merging that PR is the approval step. Do not add an auto-merge path.
 - A parse returning zero rows for a provider that currently has rows is a fetch or page-shape anomaly, never a mass removal. The poller records an anomaly, skips that source, and leaves the stored rows and the stored page hash alone.
 - Rows present in the registry but gone from the page are kept and flagged for review, never auto-deleted. Each is flagged once: `state/gone.json` lists the ones a merged poll already reported.
+- Unmerged changes collect in one PR from `poller/registry`, rebuilt from master on every run. An anomaly fails the run after that PR is up.
 - Parser-owned fields (status, dates, replacement) update from the page. Hand-owned fields (`api_ids`, `replacement_notes`, `migration_url`) survive a poll. The one addition: model ids the page newly lists on a row are appended to its `api_ids`.
 
 ## Scope

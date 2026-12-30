@@ -6,7 +6,7 @@ The deprecation registry behind [aidep](https://aidep.dev): every OpenAI, Anthro
 
 - `registry/{openai,anthropic,google}.json`: the data. One row per deprecation event: ids to grep for, status, announced/dies dates, replacement, migration link. Schema in `src/schema.ts`.
 - `src/parsers/`: one parser per provider page. All three serve markdown (`.md` URLs); Google's has HTML tables in it (cheerio). Every parser quirk that has actually been observed has a fixture in `test/fixtures/`, including the U+2011 non-breaking hyphens in OpenAI date cells and the localized page variant Google used to serve intermittently.
-- `src/poller.ts`: fetch → hash short-circuit → parse → diff against the stored JSON → write changed rows and a PR body. Parser-owned fields (status, dates, replacement) update from the page; hand-owned fields (`api_ids`, `replacement_notes`, `migration_url`) survive. A parse returning zero rows for a provider that has rows is treated as an anomaly, never as a mass removal.
+- `src/poller.ts`: fetch → hash short-circuit → parse → diff against the stored JSON → write changed rows and a PR body. Parser-owned fields (status, dates, replacement) update from the page; hand-owned fields (`api_ids`, `replacement_notes`, `migration_url`) survive. A parse returning zero rows for a provider that has rows is treated as an anomaly, never as a mass removal, and fails the daily run once the other providers' changes are in a PR.
 - `src/liveness.ts`: daily diff of the providers' live `/v1/models` lists (own keys, optional) flips deprecated → retired when an id actually disappears.
 - `src/tripwire.ts`: cross-check against benchr.org's free deprecations API (with attribution, per their terms). Alert-only; provider pages are the source of record.
 
