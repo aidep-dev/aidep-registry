@@ -1,0 +1,9 @@
+[
+  "google:model:embedding-2-preview",
+  "google:model:gemini-2.5-flash-preview-09-25",
+  "openai:model:ft-babbage-002",
+  "openai:model:ft-davinci-002",
+  "openai:model:ft-gpt-3.5-turbo",
+  "openai:model:ft-gpt-4",
+  "openai:model:ft-gpt-4.1-nano-2025-04-14"
+]

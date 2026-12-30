@@ -13,7 +13,7 @@ const FIX = fileURLToPath(new URL("./fixtures/", import.meta.url));
 const FIXTURE: Record<Provider, string> = {
   openai: readFileSync(join(FIX, "openai-deprecations.md"), "utf8"),
   anthropic: readFileSync(join(FIX, "anthropic-deprecations.md"), "utf8"),
-  google: readFileSync(join(FIX, "google-deprecations.html"), "utf8"),
+  google: readFileSync(join(FIX, "google-deprecations.md"), "utf8"),
 };
 
 function bodies(overrides: Partial<Record<Provider, string>> = {}): Record<string, string> {
@@ -140,6 +140,72 @@ describe("runPoller", () => {
     expect(merged.status).toBe("deprecated");
     const added = after.find((r) => r.id === "openai:model:gpt-new-audio")!;
     expect(added.replacement_id).toBe("gpt-audio-1.5");
+  });
+
+  it("keeps a row's id when the page regroups its ids under a new name", async () => {
+    const t = tmp();
+    await seedRun(t);
+    const row = "| Dec 11, 2026  | `gpt-5-2025-08-07` ";
+    expect(FIXTURE.openai).toContain(row);
+    const r = await runPoller({
+      fetchImpl: fakeFetch(
+        bodies({
+          openai: FIXTURE.openai.replace(row, "| Dec 11, 2026  | `gpt-5`, `gpt-5-2025-08-07` "),
+        }),
+      ),
+      registryDir: t.registryDir,
+      stateDir: t.stateDir,
+      verifiedAt: V,
+    });
+    expect(r.diff.added).toEqual([]);
+    expect(r.diff.gone).toEqual([]);
+    const stored = readRows(t.registryDir, "openai").find(
+      (x) => x.id === "openai:model:gpt-5-2025-08-07",
+    )!;
+    expect(stored.api_ids).toEqual(["gpt-5-2025-08-07", "gpt-5"]);
+  });
+
+  it("reports a row gone from the page once, and keeps it", async () => {
+    const t = tmp();
+    await seedRun(t);
+    const line = FIXTURE.openai.split("\n").find((l) => l.includes("| `gpt-5-mini-2025-08-07`"))!;
+    const poll = () =>
+      runPoller({
+        fetchImpl: fakeFetch(bodies({ openai: FIXTURE.openai.replace(line + "\n", "") })),
+        registryDir: t.registryDir,
+        stateDir: t.stateDir,
+        verifiedAt: V,
+      });
+    const id = "openai:model:gpt-5-mini-2025-08-07";
+    expect((await poll()).diff.gone).toEqual([id]);
+    const again = await poll();
+    expect(again.diff.gone).toEqual([]);
+    expect(again.changed).toBe(false);
+    expect(readRows(t.registryDir, "openai").some((r) => r.id === id)).toBe(true);
+
+    // back on the page, then gone again: that's news again
+    expect((await seedRun(t)).changed).toBe(true);
+    expect((await poll()).diff.gone).toEqual([id]);
+  });
+
+  it("retires a gone row once its own date passes", async () => {
+    const t = tmp();
+    await seedRun(t);
+    const line = FIXTURE.openai.split("\n").find((l) => l.includes("| `gpt-5-mini-2025-08-07`"))!;
+    const poll = (verifiedAt: string) =>
+      runPoller({
+        fetchImpl: fakeFetch(bodies({ openai: FIXTURE.openai.replace(line + "\n", "") })),
+        registryDir: t.registryDir,
+        stateDir: t.stateDir,
+        verifiedAt,
+      });
+    const status = () =>
+      readRows(t.registryDir, "openai").find((r) => r.id === "openai:model:gpt-5-mini-2025-08-07")!
+        .status;
+    await poll(V);
+    expect(status()).toBe("deprecated");
+    await poll("2026-12-12"); // it dies 2026-12-11
+    expect(status()).toBe("retired");
   });
 
   it("dryRun writes nothing", async () => {

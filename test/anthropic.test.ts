@@ -157,3 +157,30 @@ describe("parseAnthropic", () => {
     expect(r!.replacement_id).toBe("claude-new");
   });
 });
+
+describe("parseAnthropic, December 2026 page", () => {
+  const dec = parseAnthropic(
+    readFileSync(new URL("./fixtures/anthropic-deprecations-2026-12.md", import.meta.url), "utf8"),
+    { verifiedAt: "2026-12-29" },
+  );
+  const get = (id: string) => dec.find((r) => r.id === id);
+
+  it("keeps the sampling param row once its status reads Removed", () => {
+    const r = get("anthropic:param:temperature-top-p-top-k")!;
+    expect(r.status).toBe("deprecated");
+    expect(r.replacement_notes).toContain("API version 2026-10-21");
+  });
+
+  it("puts two replacement options in notes and picks up the undated id", () => {
+    expect(get("anthropic:model:claude-opus-4-5-20251101")).toMatchObject({
+      api_ids: ["claude-opus-4-5-20251101", "claude-opus-4-5"],
+      dies: "2027-01-22",
+      replacement_id: null,
+      replacement_notes: "claude-opus-5-6 or claude-opus-5-5",
+    });
+  });
+
+  it("matches the full-output snapshot", () => {
+    expect(dec).toMatchSnapshot();
+  });
+});

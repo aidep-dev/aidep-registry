@@ -1,7 +1,7 @@
 import type { Parser, RegistryRow, Status, Surface } from "../schema.ts";
 import { sortRows, validateRows } from "../schema.ts";
 import { normalizeDashes, parseDateCell } from "../dates.ts";
-import { codeSpans, extractTables, unbacktick } from "../tables.ts";
+import { codeSpans, extractTables, plainText, unbacktick } from "../tables.ts";
 
 const SOURCE_URL = "https://developers.openai.com/api/docs/deprecations";
 const DOCS = "https://developers.openai.com/api/docs";
@@ -67,7 +67,10 @@ const SPECIAL: Record<string, Identity> = {
   },
 };
 
-/** Product shutdowns announced as [Date, Update] timeline tables, keyed by h3 title. */
+/**
+ * Product shutdowns, matched on the h3 title of a [Date, Update] timeline table
+ * (layout until Nov 2026) or on a prose cell in the flat tables that replaced it.
+ */
 const PRODUCTS: Array<Identity & { match: RegExp }> = [
   {
     match: /reusable prompts/i,
@@ -108,6 +111,15 @@ const MODEL_HEADERS = new Set([
   "legacy model",
   "system",
   "model",
+  "affected model",
+  "affected model or feature",
+  "affected feature or endpoint",
+]);
+
+const DEPRECATION_H2 = new Set([
+  "Upcoming deprecations",
+  "Feature and endpoint deprecations",
+  "Past deprecations",
 ]);
 
 const ID_TOKEN = /^\/?[A-Za-z0-9][A-Za-z0-9._/-]*$/;
@@ -133,7 +145,9 @@ interface Section {
 }
 
 /**
- * Split the page into h3 sections under the Upcoming/Past deprecation h2s.
+ * Split the page into h3 sections under the deprecation h2s. Since Nov 2026 the
+ * tables sit directly under the h2 with a "Notice date" column, so the h2 is a
+ * section too, with no announcement date of its own.
  * Tables are extracted per section so h4 subsections (2023-era) still inherit
  * the h3 announcement date.
  */
@@ -157,7 +171,8 @@ function splitSections(md: string): Section[] {
       flush();
       if (hm[1] === "##") {
         h2 = hm[2].trim();
-      } else if (h2 === "Upcoming deprecations" || h2 === "Past deprecations") {
+        if (DEPRECATION_H2.has(h2)) current = { title: h2, body: [] };
+      } else if (h2 !== null && DEPRECATION_H2.has(h2)) {
         current = { title: hm[2].trim(), body: [] };
       }
       continue;
@@ -186,7 +201,10 @@ function fixCells(cells: string[], headerCount: number): string[] {
   return out;
 }
 
-function parseShutdown(cell: string): { dies: string | null; earliest: boolean } {
+function parseShutdown(rawCell: string): { dies: string | null; earliest: boolean } {
+  const cell = rawCell.replaceAll("**", "").trim();
+  const estimate = cell.match(/^(.+?)\s+earliest estimate$/i);
+  if (estimate) return { dies: parseDateCell(estimate[1]), earliest: true };
   const direct = parseDateCell(cell);
   if (direct) return { dies: direct, earliest: false };
   const m = normalizeDashes(cell).match(/at earliest\s+(.+)$/i);
@@ -216,25 +234,40 @@ function parseReplacement(cell: string): {
 } {
   const s = cell.trim();
   if (!s || s === "---") return { id: null, notes: null, migration: null };
-  const link = s.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-  if (link) {
-    const inner = link[1].trim();
-    return ID_TOKEN.test(inner)
-      ? { id: inner, notes: null, migration: link[2] }
-      : { id: null, notes: inner, migration: link[2] };
-  }
+  // First absolute link; "#section" links on the page itself aren't migration
+  // guides. The .md twin links to .md pages, a person wants the page.
+  const migration =
+    s
+      .match(/\]\((https?:\/\/[^)\s]+)\)/)?.[1]
+      .replace(/^(https:\/\/developers\.openai\.com\/[^#]*)\.md(?=#|$)/, "$1") ?? null;
   // "`gpt-5.6-sol` (`reasoning.mode: pro`)" -> bare id + config notes
-  const config = s.match(/^`([^`]+)`\s*\(`([^`]+)`\)$/);
-  if (config) return { id: config[1], notes: config[2], migration: null };
-  const plain = unbacktick(s).replace(/\s+/g, " ");
-  if (ID_TOKEN.test(plain)) return { id: plain, notes: null, migration: null };
+  const config = s.match(/^`([^`]+)`\s*\(`([^`]+)`\)(.*)$/);
+  if (config) return { id: config[1], notes: config[2] + config[3], migration: null };
+  const plain = plainText(s.replace(/\s*\(\[migration guide\]\([^)]*\)\)/i, ""));
+  if (ID_TOKEN.test(plain)) return { id: plain, notes: null, migration };
   // multiple options or prose: no single replacement id
-  return { id: null, notes: plain, migration: null };
+  return { id: null, notes: plain, migration };
 }
 
-/** Model/endpoint identity from a model cell: backticked span(s) or a bare id. */
+/** Flat-table cells carry link anchors and price history around the identity. */
+function cleanModelCell(cell: string): string {
+  return cell
+    .replace(/<a [^>]*><\/a>/g, "")
+    .replace(/\s*(Historical|Training) price\b.*$/, "")
+    .trim();
+}
+
+/**
+ * Identity from a model cell: backticked span(s), a bare id, or a known product
+ * named in prose. Prose that mentions ids ("Fine-tuning on `ada`", "GPT-5.2 with
+ * `priority`") is about something narrower than those ids, so it isn't one.
+ */
 function genericIdentity(modelCell: string): Identity | null {
   const spans = codeSpans(modelCell);
+  if (spans.length === 0) {
+    const product = PRODUCTS.find((p) => p.match.test(modelCell));
+    if (product) return product;
+  } else if (!modelCell.startsWith("`")) return null;
   const ids = spans.length ? spans : ID_TOKEN.test(modelCell) ? [modelCell] : [];
   if (ids.length === 0) return null;
   const primary = ids[0];
@@ -253,6 +286,9 @@ function genericIdentity(modelCell: string): Identity | null {
  */
 function betterRow(a: RegistryRow, b: RegistryRow): boolean {
   if ((a.status === "legacy") !== (b.status === "legacy")) return b.status === "legacy";
+  if (a.dies_is_earliest_possible !== b.dies_is_earliest_possible) {
+    return b.dies_is_earliest_possible;
+  }
   if (a.dies !== b.dies) {
     if (a.dies === null) return false;
     if (b.dies === null) return true;
@@ -319,11 +355,12 @@ export const parseOpenAI: Parser = (raw, opts) => {
       const replIdx = headers.findIndex(
         (h) => h.includes("replacement") || h === "substitute model",
       );
+      const noticeIdx = headers.indexOf("notice date");
       const legacyHeader = headers[modelIdx] === "legacy model";
 
       for (const rawCells of table.rows) {
         const cells = fixCells(rawCells, table.headers.length);
-        const modelCell = (cells[modelIdx] ?? "").trim();
+        const modelCell = cleanModelCell(cells[modelIdx] ?? "");
         const identity = SPECIAL[modelCell] ?? genericIdentity(modelCell);
         if (!identity) {
           // a prose model cell with no greppable id: log rather than silently
@@ -342,7 +379,7 @@ export const parseOpenAI: Parser = (raw, opts) => {
           surface: identity.surface,
           api_ids: identity.apiIds,
           status: computeStatus(dies, earliest, legacyHeader, opts.verifiedAt),
-          announced: section.announced,
+          announced: parseDateCell(cells[noticeIdx] ?? "") ?? section.announced,
           dies,
           dies_is_earliest_possible: earliest,
           replacement_id: repl.id,

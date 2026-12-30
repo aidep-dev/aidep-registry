@@ -1,7 +1,7 @@
 import type { Parser, RegistryRow } from "../schema.ts";
 import { sortRows, validateRows } from "../schema.ts";
 import { parseDateCell } from "../dates.ts";
-import { codeSpans, extractTables, unbacktick } from "../tables.ts";
+import { codeSpans, extractTables, plainText, unbacktick } from "../tables.ts";
 
 const PAGE = "https://platform.claude.com/docs/en/about-claude/model-deprecations";
 
@@ -9,6 +9,7 @@ interface ModelInfo {
   announced: string | null;
   dies: string | null;
   replacement: string | null;
+  replacementNotes: string | null;
 }
 
 export const parseAnthropic: Parser = (raw, opts) => {
@@ -26,10 +27,14 @@ export const parseAnthropic: Parser = (raw, opts) => {
       // History sections run newest-first; a re-deprecated model keeps its
       // newest row, so never overwrite an id a later (older) table also lists.
       if (models.has(id)) continue;
+      // "`claude-opus-5-6` or `claude-opus-5-5`": two options, so no single id
+      const options = codeSpans(replacement ?? "").length;
+      const text = plainText(replacement ?? "") || null;
       models.set(id, {
         announced: sectionDate,
         dies: parseDateCell(retirement),
-        replacement: unbacktick(replacement ?? "") || null,
+        replacement: options > 1 ? null : text,
+        replacementNotes: options > 1 ? text : null,
       });
     }
   }
@@ -55,6 +60,7 @@ export const parseAnthropic: Parser = (raw, opts) => {
           announced,
           dies: /not sooner than/i.test(retire) ? null : parseDateCell(retire),
           replacement: null,
+          replacementNotes: null,
         });
       }
     }
@@ -64,8 +70,16 @@ export const parseAnthropic: Parser = (raw, opts) => {
   // "(`claude-mythos-preview`) is deprecated. To migrate to ... (`claude-mythos-5`)"
   const note = raw.match(/\(`([a-z0-9._-]+)`\)\s+is deprecated\..*?migrate to.*?\(`([a-z0-9._-]+)`\)/is);
   if (note && !models.has(note[1].toLowerCase())) {
-    models.set(note[1].toLowerCase(), { announced: null, dies: null, replacement: note[2] });
+    models.set(note[1].toLowerCase(), {
+      announced: null,
+      dies: null,
+      replacement: note[2],
+      replacementNotes: null,
+    });
   }
+
+  // "This retirement includes `claude-opus-4-5`, the same model's ID without a date."
+  const undated = [...raw.matchAll(/retirement includes `([a-z0-9._-]+)`/gi)].map((m) => m[1]);
 
   const rows: RegistryRow[] = [];
   for (const [id, m] of models) {
@@ -73,13 +87,13 @@ export const parseAnthropic: Parser = (raw, opts) => {
       id: `anthropic:model:${id}`,
       provider: "anthropic",
       surface: "model",
-      api_ids: [id],
+      api_ids: [id, ...undated.filter((alias) => new RegExp(`^${alias}-\\d{8}$`).test(id))],
       status: m.dies !== null && m.dies < opts.verifiedAt ? "retired" : "deprecated",
       announced: m.announced,
       dies: m.dies,
       dies_is_earliest_possible: false,
       replacement_id: m.replacement,
-      replacement_notes: null,
+      replacement_notes: m.replacementNotes,
       migration_url: PAGE,
       source_url: PAGE,
       verified_at: opts.verifiedAt,
@@ -92,7 +106,11 @@ export const parseAnthropic: Parser = (raw, opts) => {
     if (t.headers[0] !== "Parameter") continue;
     for (const r of t.rows) {
       const ids = codeSpans(r[0] ?? "");
-      if (ids.length === 0 || !/deprecated/i.test(r[1] ?? "")) continue;
+      const state = r[1] ?? "";
+      // A param "Removed in API version `X`" still works on older versions, so
+      // it stays deprecated here.
+      if (ids.length === 0 || !/deprecated|removed/i.test(state)) continue;
+      const removedIn = state.match(/removed in .*?`([^`]+)`/i)?.[1];
       rows.push({
         id: `anthropic:param:${ids.map((s) => s.replace(/_/g, "-")).join("-")}`,
         provider: "anthropic",
@@ -104,7 +122,8 @@ export const parseAnthropic: Parser = (raw, opts) => {
         dies_is_earliest_possible: false,
         replacement_id: null,
         replacement_notes:
-          "omit temperature/top_p/top_k on Claude Opus 4.7+ and newer; non-default values return 400. Use prompting instead.",
+          "omit temperature/top_p/top_k on Claude Opus 4.7+ and newer; non-default values return 400. Use prompting instead." +
+          (removedIn ? ` API version ${removedIn} rejects them on every model.` : ""),
         migration_url: PAGE,
         source_url: PAGE,
         verified_at: opts.verifiedAt,
